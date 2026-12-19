@@ -1425,6 +1425,9 @@ dialog[open] {
     transform: rotate(9deg);
   }
 }
+.studio-offscreen > * {
+  animation-name: none;
+}
 .studio-services {
   border-top: 1px solid var(--rule);
   padding-block: 2.65rem;

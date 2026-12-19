@@ -167,17 +167,19 @@ export default function ProjectGrid({
         for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add("project-revealed");
-            observer.unobserve(entry.target);
+          } else {
+            entry.target.classList.add("project-reveal-pending");
+            entry.target.classList.remove("project-revealed");
           }
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0 },
     );
     for (const card of cards) {
       if (card.getBoundingClientRect().top >= window.innerHeight) {
         card.classList.add("project-reveal-pending");
-        observer.observe(card);
       }
+      observer.observe(card);
     }
     return () => {
       observer.disconnect();

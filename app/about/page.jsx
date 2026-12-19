@@ -1,5 +1,6 @@
 ﻿import Link from "next/link";
 import StudioServices from "../../components/StudioServices";
+import StudioIntro from "../../components/StudioIntro";
 
 export const metadata = {
   title: "About — Gaimservices",
@@ -13,31 +14,31 @@ const services = [
     icon: "design",
     description:
       "Flyers, packaging labels, print materials, and social graphics for products, events, and campaigns.",
-    image: "gta-sunday-service.webp",
-    alt: "Illustrated Sunday Service event flyer",
+    image: "breakthrough-hour.webp",
+    alt: "Orange and black Breakthrough Hour event flyer",
   },
   {
     title: "Brand identity",
     icon: "brand",
     description:
       "Logos, typography and visual systems designed to work consistently across print and digital.",
-    image: "abotsi-brand-identity-11.webp",
-    alt: "Abotsi brand identity applied to apparel and business cards",
+    image: "gaimservices-identity-3.webp",
+    alt: "Gaimservices monogram and white wordmark",
   },
   {
     title: "Motion graphics",
     icon: "motion",
     description:
       "Animated graphics for social posts, announcements and digital campaigns.",
-    image: "motion-graphics.webp",
-    alt: "Youth Week Celebration motion graphics",
+    image: "motion-graphics-4.webp",
+    alt: "The Set Time Series motion graphic with a gold clock face and portrait",
   },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="studio-intro">
+      <StudioIntro>
         <div className="studio-copy">
           <p className="studio-label">About Gaimservices</p>
           <h1>
@@ -60,13 +61,13 @@ export default function AboutPage() {
         >
           <img
             className="studio-art-main"
-            src="/assets/projects/abotsi-brand-identity-2.webp"
-            alt="Abotsi brand identity guidelines"
+            src="/assets/projects/gobe-hemaa-brand-identity-6.webp"
+            alt="Gobe Hemaa brand typography and color palette"
           />
           <img
             className="studio-art-detail"
-            src="/assets/projects/cupie-confectioneries-branding-5.webp"
-            alt="Cupie Confectioneries packaging design"
+            src="/assets/projects/thy-grace-merch-3.webp"
+            alt="Thy-Grace Merch shopping-bag logo"
           />
           <div className="studio-image-card">
             <img src="/assets/logo.webp" alt="" />
@@ -76,7 +77,7 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+      </StudioIntro>
       <StudioServices services={services} />
       <section className="inquiry studio-inquiry">
         <h2>Have a project in mind?</h2>

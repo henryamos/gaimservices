@@ -41,7 +41,7 @@ export default function HomePage() {
             View portfolio <span className="arrow" aria-hidden="true" />
           </Link>
         </div>
-        <GalleryWall projects={featured} />
+        <GalleryWall projects={projects} />
       </section>
       <section
         className="work gallery-selected"

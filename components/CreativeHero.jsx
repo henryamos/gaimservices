@@ -17,17 +17,17 @@ const artworks = [
     alt: "Cupie Confectioneries branded packaging",
   },
   {
-    id: "motion-graphics",
+    id: "30-days-motion-graphics",
     className: "wall-motion",
-    file: "motion-graphics.webp",
-    alt: "Youth Week Celebration motion graphics",
+    file: "30-days-motion-graphics.webp",
+    alt: "Countdown motion graphic with a gold hourglass and purple lettering",
     motion: true,
   },
   {
-    id: "gta-sunday-service",
+    id: "handover-ceremony",
     className: "wall-poster",
-    file: "gta-sunday-service.webp",
-    alt: "Illustrated Sunday Service event poster",
+    file: "handover-ceremony.webp",
+    alt: "Red and navy handover ceremony flyer with a rolled scroll",
   },
 ];
 
