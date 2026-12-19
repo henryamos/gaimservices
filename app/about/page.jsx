@@ -14,24 +14,24 @@ const services = [
     icon: "design",
     description:
       "Flyers, packaging labels, print materials, and social graphics for products, events, and campaigns.",
-    image: "breakthrough-hour.webp",
-    alt: "Orange and black Breakthrough Hour event flyer",
+    image: "gta-sunday-service.webp",
+    alt: "Illustrated Sunday Service event flyer",
   },
   {
     title: "Brand identity",
     icon: "brand",
     description:
       "Logos, typography and visual systems designed to work consistently across print and digital.",
-    image: "gaimservices-identity-3.webp",
-    alt: "Gaimservices monogram and white wordmark",
+    image: "abotsi-brand-identity-11.webp",
+    alt: "Abotsi brand identity applied to apparel and business cards",
   },
   {
     title: "Motion graphics",
     icon: "motion",
     description:
       "Animated graphics for social posts, announcements and digital campaigns.",
-    image: "motion-graphics-4.webp",
-    alt: "The Set Time Series motion graphic with a gold clock face and portrait",
+    image: "motion-graphics.webp",
+    alt: "Youth Week Celebration motion graphics",
   },
 ];
 

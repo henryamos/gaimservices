@@ -22,7 +22,7 @@ const featured = featuredOrder.map((id) =>
   projects.find((project) => project.id === id),
 );
 const featuredCovers = {
-  "abotsi-brand-identity": "abotsi-brand-identity-12.webp",
+  "abotsi-brand-identity": "abotsi-brand-identity-11.webp",
   "gobe-hemaa-brand-identity": "gobe-hemaa-brand-identity-3.webp",
   "cupie-confectioneries-branding": "cupie-confectioneries-branding-10.webp",
 };
