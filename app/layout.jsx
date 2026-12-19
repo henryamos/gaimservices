@@ -1,6 +1,8 @@
-﻿import Link from "next/link";
+import SocialLinks from "../components/SocialLinks";
+import Link from "next/link";
 import Header from "../components/Header";
 import "./globals.css";
+import "./gallery.css";
 
 export const metadata = {
   title: "Gaimservices — Graphic Design & Branding",
@@ -27,18 +29,7 @@ export default function RootLayout({ children }) {
             <Link className="footer-brand" href="/">
               gaimservices
             </Link>
-            <div
-              className="social-links"
-              role="group"
-              aria-label="Social media"
-            >
-              <a href="https://www.instagram.com/gaimservices/">
-                Instagram <span className="arrow" aria-hidden="true" />
-              </a>
-              <a href="https://www.behance.net/gaimboi">
-                Behance <span className="arrow" aria-hidden="true" />
-              </a>
-            </div>
+            <SocialLinks label="Social media" />
           </div>
         </footer>
       </body>

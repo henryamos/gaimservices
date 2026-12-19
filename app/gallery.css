@@ -1,0 +1,793 @@
+﻿/* Monochrome studio gallery. */
+.main-navigation > .social-links {
+  gap: 0.55rem;
+  margin-left: clamp(0.5rem, 2vw, 1.7rem);
+}
+.main-navigation > .social-links a {
+  background: transparent;
+  border: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+}
+.main-navigation > .social-links a:hover {
+  color: #fff;
+  background: #171717;
+}
+.main-navigation > a:not(.header-contact)::after {
+  height: 2px;
+}
+
+.gallery-hero {
+  padding-top: clamp(2.4rem, 4.7vw, 4.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+.gallery-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.75rem 2rem;
+  align-items: end;
+}
+.gallery-intro h1 {
+  grid-column: 1;
+  font-size: clamp(2.8rem, 4.6vw, 4.6rem);
+  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.07em;
+}
+.gallery-intro p {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.4vw, 1.12rem);
+  line-height: 1.5;
+}
+.gallery-cta {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: end;
+  border-radius: 100px;
+}
+.gallery-wall {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(0.7rem, 1.6vw, 1.4rem);
+  padding-block: clamp(1.7rem, 3.8vw, 3.2rem) clamp(2rem, 4vw, 3.8rem);
+}
+.wall-piece {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  animation: wall-enter 0.75s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+  animation-delay: var(--enter-delay);
+}
+.wall-piece img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 0.85rem;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.wall-identity img {
+  object-position: center;
+}
+.wall-poster img {
+  object-position: center 42%;
+}
+.wall-piece:hover img,
+.wall-piece:focus-visible img {
+  transform: translateY(-5px);
+}
+.wall-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0 0.15rem;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.wall-label .arrow {
+  scale: 0.8;
+}
+.wall-play {
+  position: absolute;
+  top: calc((100% - 1.8rem) / 2);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  background: #17171788;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+@keyframes wall-enter {
+  from {
+    opacity: 0;
+    transform: translateY(1.3rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.gallery-selected {
+  width: min(100%, 67rem);
+  margin-inline: auto;
+  padding-top: clamp(2.5rem, 5vw, 4.4rem);
+}
+.gallery-selected .section-heading {
+  margin-bottom: 1.7rem;
+}
+.gallery-selected .section-heading h2 {
+  font-size: clamp(1.9rem, 3.1vw, 3rem);
+  font-weight: 500;
+}
+.gallery-selected .project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 3.8vw, 3.6rem) clamp(1rem, 2.7vw, 2.4rem);
+}
+.gallery-selected .project-card {
+  min-width: 0;
+}
+.gallery-selected .project-button {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+.gallery-selected .project-image {
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #f0f0f0;
+}
+.gallery-selected .project-image img {
+  object-fit: cover;
+  object-position: center;
+}
+.gallery-selected .project-meta {
+  align-items: start;
+  gap: 1rem;
+  padding: 0 0.15rem;
+}
+.gallery-selected .project-title {
+  font-weight: 500;
+  font-size: clamp(1.1rem, 1.75vw, 1.5rem);
+  margin-block: 0.45rem 0;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+.gallery-selected .project-category {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  margin: 0;
+}
+.gallery-selected .project-arrow {
+  margin-top: 0.13rem;
+  width: 2.65rem;
+  height: 2.65rem;
+  background: #171717;
+  color: #fff;
+}
+.gallery-selected .project-button:hover .project-arrow {
+  background: #fff;
+  color: #171717;
+}
+
+/* The image opens like a mask, followed by its project identity. */
+:is(.gallery-selected, .portfolio-work) .project-reveal-pending .project-image {
+  clip-path: inset(0 0 100% 0 round 0.75rem);
+  opacity: 0.25;
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-reveal-pending
+  .project-image
+  img {
+  transform: scale(1.13) translateY(2rem);
+}
+:is(.gallery-selected, .portfolio-work) .project-reveal-pending .project-meta {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-reveal-pending.project-revealed
+  .project-image {
+  animation: project-mask 0.95s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-reveal-pending.project-revealed
+  .project-image
+  img {
+  animation: project-artwork 1.15s cubic-bezier(0.19, 1, 0.22, 1) backwards;
+  transform: none;
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-reveal-pending.project-revealed
+  .project-meta {
+  animation: project-meta-in 0.75s 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-revealed:nth-child(even)
+  .project-image {
+  animation-delay: 0.12s;
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-revealed:nth-child(even)
+  .project-image
+  img {
+  animation-delay: 0.12s;
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-revealed:nth-child(even)
+  .project-meta {
+  animation-delay: 0.36s;
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-reveal-pending:focus-within
+  .project-image,
+:is(.gallery-selected, .portfolio-work)
+  .project-reveal-pending:focus-within
+  .project-meta {
+  clip-path: none;
+  opacity: 1;
+  transform: none;
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-reveal-pending:focus-within
+  .project-image
+  img {
+  transform: none;
+}
+@keyframes project-mask {
+  from {
+    clip-path: inset(0 0 100% 0 round 0.75rem);
+    opacity: 0.25;
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 0.75rem);
+    opacity: 1;
+  }
+}
+@keyframes project-artwork {
+  from {
+    transform: scale(1.13) translateY(2rem);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes project-meta-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 52rem) {
+  .gallery-intro h1 {
+    font-size: clamp(2.5rem, 6.3vw, 4rem);
+  }
+  .gallery-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 1rem;
+  }
+
+  .gallery-selected .project-grid {
+    gap: 2rem 1rem;
+  }
+}
+@media (max-width: 39rem) {
+  .main-navigation > .social-links {
+    margin: 0.5rem 0;
+  }
+  .gallery-hero {
+    padding-top: 1.8rem;
+  }
+  .gallery-intro {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .gallery-intro h1 {
+    font-size: clamp(2.5rem, 10vw, 3.7rem);
+  }
+  .gallery-intro p,
+  .gallery-cta {
+    grid-row: auto;
+    grid-column: 1;
+    justify-self: start;
+  }
+  .gallery-wall {
+    gap: 1rem 0.8rem;
+  }
+  .wall-label {
+    font-size: 0.72rem;
+  }
+
+  .wall-play {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+  .gallery-selected .project-grid {
+    grid-template-columns: 1fr;
+    gap: 1.9rem;
+  }
+  .gallery-selected .project-meta {
+    padding: 0 0.15rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wall-piece,
+  .wall-piece img,
+  :is(.gallery-selected, .portfolio-work)
+    .project-reveal-pending
+    .project-image,
+  :is(.gallery-selected, .portfolio-work)
+    .project-reveal-pending
+    .project-image
+    img,
+  :is(.gallery-selected, .portfolio-work)
+    .project-reveal-pending
+    .project-meta {
+    animation: none !important;
+    transition: none;
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+  }
+}
+
+/* Project hover changes the artwork into an interactive preview. */
+.project-hover-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #111111d1;
+  opacity: 0;
+  clip-path: inset(100% 0 0 0);
+  transition:
+    opacity 0.35s,
+    clip-path 0.5s cubic-bezier(0.2, 0.75, 0.2, 1);
+  pointer-events: none;
+}
+.project-hover-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  padding: 0.65rem 1.1rem;
+  background: transparent;
+  border: 1px solid #ffffffb3;
+  border-radius: 100px;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transform: translateY(0.75rem);
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.75, 0.2, 1),
+    background 0.25s;
+}
+.project-hover-action svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.gallery-selected, .portfolio-work)
+    .project-button:hover
+    .project-hover-overlay {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+  :is(.gallery-selected, .portfolio-work)
+    .project-button:hover
+    .project-hover-action {
+    transform: none;
+  }
+  :is(.gallery-selected, .portfolio-work)
+    .project-button:hover
+    .project-image
+    img {
+    transform: scale(1.075);
+  }
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-button:focus-visible
+  .project-hover-overlay {
+  opacity: 1;
+  clip-path: inset(0);
+}
+:is(.gallery-selected, .portfolio-work)
+  .project-button:focus-visible
+  .project-hover-action {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-hover-overlay,
+  .project-hover-action {
+    transition: none;
+  }
+}
+
+/* Touch devices keep the gallery action visible and use press feedback. */
+@media (hover: none), (pointer: coarse) {
+  :is(.gallery-selected, .portfolio-work) .project-hover-overlay {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 0.7rem;
+    opacity: 1;
+    clip-path: none;
+    background: transparent;
+    transition: background 0.2s ease;
+  }
+  :is(.gallery-selected, .portfolio-work) .project-hover-action {
+    min-height: 2.35rem;
+    padding: 0.45rem 0.75rem;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    background: #171717e8;
+    border-color: #ffffff55;
+    transform: none;
+  }
+  :is(.gallery-selected, .portfolio-work) .project-hover-action svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  :is(.gallery-selected, .portfolio-work)
+    .project-button:active
+    .project-hover-overlay {
+    background: #11111180;
+  }
+  :is(.gallery-selected, .portfolio-work)
+    .project-button:active
+    .project-image
+    img {
+    transform: scale(1.03);
+  }
+  .wall-piece:active img {
+    transform: scale(0.985);
+  }
+  .wall-piece:active .wall-label .arrow {
+    transform: rotate(-45deg);
+  }
+  .button:active {
+    transform: translateY(1px);
+  }
+}
+@media (prefers-reduced-motion: reduce) and (hover: none),
+  (prefers-reduced-motion: reduce) and (pointer: coarse) {
+  :is(.gallery-selected, .portfolio-work)
+    .project-button:active
+    .project-image
+    img,
+  .wall-piece:active img,
+  .button:active {
+    transform: none;
+  }
+}
+
+/* The studio introduction shares the first viewport with the artwork. */
+.gallery-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 3.3vw, 3.5rem);
+  align-items: center;
+  padding-block: clamp(2.4rem, 5vw, 4.6rem);
+}
+.gallery-intro {
+  grid-template-columns: 1fr;
+  justify-items: start;
+  align-content: center;
+  gap: 1rem;
+}
+.gallery-intro h1 {
+  grid-column: auto;
+  font-size: clamp(2.8rem, 4.35vw, 4.45rem);
+  line-height: 1.06;
+  letter-spacing: -0.06em;
+  font-weight: 600;
+}
+.gallery-intro h1 span,
+.gallery-intro h1 strong {
+  display: block;
+}
+.gallery-intro h1 strong {
+  font-weight: 700;
+  letter-spacing: -0.075em;
+}
+.gallery-intro p {
+  grid-column: auto;
+  grid-row: auto;
+  max-width: 36ch;
+  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
+  color: #555;
+}
+.gallery-cta {
+  grid-column: auto;
+  grid-row: auto;
+  justify-self: start;
+  align-self: start;
+  margin-top: 0.35rem;
+}
+.gallery-wall {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 0;
+}
+.wall-piece {
+  gap: 0;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: #f4f4f4;
+}
+.wall-piece img {
+  aspect-ratio: 1.4;
+  border-radius: 0;
+}
+.wall-piece:hover img,
+.wall-piece:focus-visible img {
+  transform: scale(1.045);
+}
+.wall-label {
+  position: absolute;
+  inset: auto 0.5rem 0.5rem;
+  padding: 0.42rem 0.6rem;
+  background: #171717a8;
+  color: #fff;
+  border-radius: 0.4rem;
+  backdrop-filter: blur(3px);
+  font-size: 0.7rem;
+}
+.wall-play {
+  top: 48%;
+}
+
+/* Portfolio: compact categories and the same cinematic project reveals. */
+.portfolio-intro {
+  display: grid;
+  justify-items: start;
+  align-items: start;
+  gap: 0.65rem;
+  padding-block: clamp(2rem, 3.8vw, 3.4rem) clamp(1.3rem, 2.4vw, 2rem);
+}
+.portfolio-intro h1 {
+  font-size: clamp(2.7rem, 4.35vw, 4.35rem);
+  font-weight: 600;
+}
+.portfolio-intro p {
+  font-size: clamp(0.95rem, 1.2vw, 1.06rem);
+  max-width: 38rem;
+  line-height: 1.65;
+  padding: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-intro h1 {
+    animation: hero-copy-appear 0.65s ease-out backwards;
+  }
+  .portfolio-intro p {
+    animation: hero-copy-appear 0.65s 0.12s ease-out backwards;
+  }
+}
+.portfolio-work {
+  padding-top: 0;
+}
+.portfolio-work .filters {
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.portfolio-work .filters button {
+  font-weight: 500;
+  min-height: 2.6rem;
+  padding: 0.5rem 0.85rem;
+}
+.portfolio-result-count {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-bottom: 1rem;
+}
+.portfolio-work .project-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem 1.25rem;
+}
+.portfolio-work .project-image {
+  aspect-ratio: 1;
+  background: #f2f2f2;
+  border-radius: 0.75rem;
+}
+.portfolio-work .project-image img {
+  object-fit: cover;
+}
+.portfolio-work .project-meta {
+  gap: 0.6rem;
+  align-items: start;
+  padding: 0.8rem 0.1rem 0;
+}
+.portfolio-work .project-category {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  margin: 0 0 0.3rem;
+  font-size: 0.74rem;
+}
+.portfolio-work .project-title {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.portfolio-work .project-arrow {
+  width: 2.45rem;
+  height: 2.45rem;
+  background: #171717;
+  color: #fff;
+}
+.portfolio-work .project-button:hover .project-arrow {
+  background: #fff;
+  color: #171717;
+}
+.portfolio-work .project-reveal-pending {
+  animation: none;
+}
+.portfolio-work .project-revealed:nth-child(3n + 1) .project-image {
+  animation-delay: 0ms;
+}
+.portfolio-work .project-revealed:nth-child(3n + 2) .project-image {
+  animation-delay: 100ms;
+}
+.portfolio-work .project-revealed:nth-child(3n) .project-image {
+  animation-delay: 200ms;
+}
+.portfolio-work .project-revealed:nth-child(3n + 1) .project-meta {
+  animation-delay: 180ms;
+}
+.portfolio-work .project-revealed:nth-child(3n + 2) .project-meta {
+  animation-delay: 280ms;
+}
+.portfolio-work .project-revealed:nth-child(3n) .project-meta {
+  animation-delay: 380ms;
+}
+@media (max-width: 52rem) {
+  .gallery-hero {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding-block: 2rem;
+  }
+  .gallery-intro h1 {
+    font-size: clamp(2.6rem, 6.8vw, 3.9rem);
+  }
+  .gallery-wall {
+    gap: 0.8rem;
+  }
+  .portfolio-work .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 0.9rem;
+  }
+}
+@media (max-width: 39rem) {
+  .gallery-hero {
+    gap: 1.4rem;
+  }
+  .gallery-intro h1 {
+    font-size: clamp(2.45rem, 9.8vw, 3.4rem);
+  }
+  .wall-piece img {
+    aspect-ratio: 1.18;
+  }
+  .wall-label {
+    font-size: 0.61rem;
+    padding: 0.35rem 0.45rem;
+  }
+  .portfolio-work .project-grid {
+    grid-template-columns: 1fr;
+    gap: 1.9rem;
+  }
+  .portfolio-intro {
+    gap: 0.8rem;
+  }
+}
+
+/* The pencil traces each letter of the handwritten headline. */
+.gallery-hero {
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.13fr);
+  gap: clamp(1.25rem, 2.2vw, 2rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
+}
+.gallery-intro h1 {
+  font-weight: 400;
+  font-size: clamp(2.5rem, 3.9vw, 4rem);
+  letter-spacing: -0.065em;
+  line-height: 1.15;
+}
+.gallery-intro h1 .hero-emphasis {
+  display: inline-block;
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: inherit;
+  vertical-align: baseline;
+  letter-spacing: -0.065em;
+}
+.gallery-intro h1 .hero-ink-letter {
+  display: inline-block;
+}
+.hero-writing-pencil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.43em;
+  height: 0.46em;
+  color: #171717;
+  pointer-events: none;
+  opacity: 0;
+  overflow: visible;
+}
+.gallery-intro p {
+  max-width: 38ch;
+  line-height: 1.6;
+}
+@keyframes hero-copy-appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.55rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-intro p {
+    animation: hero-copy-appear 0.6s 0.18s ease-out backwards;
+  }
+  .gallery-cta {
+    animation: hero-copy-appear 0.6s 0.3s ease-out backwards;
+  }
+}
+@media (min-width: 52.01rem) {
+  .gallery-intro {
+    gap: 1.1rem;
+    padding-block: 0.5rem;
+  }
+}
+@media (max-width: 52rem) {
+  .gallery-hero {
+    grid-template-columns: 1fr;
+    gap: 1.65rem;
+    padding-block: 2rem;
+  }
+  .gallery-intro h1 {
+    font-size: clamp(2.65rem, 6.8vw, 4rem);
+  }
+}
+@media (max-width: 39rem) {
+  .gallery-hero {
+    gap: 1.4rem;
+    padding-block: 1.8rem;
+  }
+  .gallery-intro h1 {
+    font-size: clamp(2.45rem, 9.5vw, 3.3rem);
+  }
+}

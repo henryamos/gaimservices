@@ -10,15 +10,12 @@ export const metadata = {
 export default function PortfolioPage() {
   return (
     <>
-      <section className="page-intro">
+      <section className="page-intro portfolio-intro">
         <h1>Portfolio</h1>
-        <p>
-          Browse brand identities, packaging, print, flyers, thumbnails, and
-          motion graphics.
-        </p>
+        <p>Explore my work in branding, graphic design, print and motion.</p>
       </section>
       <section className="work portfolio-work" aria-label="Projects">
-        <ProjectGrid projects={projects} showFilters />
+        <ProjectGrid projects={projects} showFilters editorial />
       </section>
     </>
   );

@@ -1,4 +1,5 @@
-import Link from "next/link";
+﻿import Link from "next/link";
+import StudioServices from "../../components/StudioServices";
 
 export const metadata = {
   title: "About — Gaimservices",
@@ -6,67 +7,78 @@ export const metadata = {
     "Learn about Gaimservices and its graphic design, visual identity and motion graphics services.",
 };
 
-export default function Page() {
+const services = [
+  {
+    title: "Graphic design",
+    icon: "design",
+    description:
+      "Flyers, packaging labels, print materials, and social graphics for products, events, and campaigns.",
+    image: "gta-sunday-service.webp",
+    alt: "Illustrated Sunday Service event flyer",
+  },
+  {
+    title: "Brand identity",
+    icon: "brand",
+    description:
+      "Logos, typography and visual systems designed to work consistently across print and digital.",
+    image: "abotsi-brand-identity-11.webp",
+    alt: "Abotsi brand identity applied to apparel and business cards",
+  },
+  {
+    title: "Motion graphics",
+    icon: "motion",
+    description:
+      "Animated graphics for social posts, announcements and digital campaigns.",
+    image: "motion-graphics.webp",
+    alt: "Youth Week Celebration motion graphics",
+  },
+];
+
+export default function AboutPage() {
   return (
     <>
-      <section className="page-intro about-intro">
-        <h1>
-          About <span>Gaimservices.</span>
-        </h1>
-        <p>
-          Gaimservices is my independent design practice. I help businesses and
-          organizations present themselves clearly through graphic design,
-          visual identities and motion graphics.
-        </p>
+      <section className="studio-intro">
+        <div className="studio-copy">
+          <p className="studio-label">About Gaimservices</p>
+          <h1>
+            Ideas made
+            <br />
+            visual.
+          </h1>
+          <p className="studio-description">
+            Gaimservices is my independent design practice. I help businesses
+            and organizations present themselves clearly through graphic design,
+            visual identities and motion graphics.
+          </p>
+          <Link className="button" href="/portfolio/">
+            Explore my work <span className="arrow" aria-hidden="true" />
+          </Link>
+        </div>
+        <div
+          className="studio-art"
+          aria-label="A selection of Gaimservices brand design work"
+        >
+          <img
+            className="studio-art-main"
+            src="/assets/projects/abotsi-brand-identity-2.webp"
+            alt="Abotsi brand identity guidelines"
+          />
+          <img
+            className="studio-art-detail"
+            src="/assets/projects/cupie-confectioneries-branding-5.webp"
+            alt="Cupie Confectioneries packaging design"
+          />
+          <div className="studio-image-card">
+            <img src="/assets/logo.webp" alt="" />
+            <div>
+              <strong>Gaimservices</strong>
+              <span>Independent design practice</span>
+            </div>
+          </div>
+        </div>
       </section>
-      <section className="service-services" aria-labelledby="services-heading">
-        <h2 id="services-heading">Services</h2>
-        <ul className="service-list" role="list">
-          <li className="service-card">
-            <span
-              className="service-icon"
-              data-icon="photo"
-              aria-hidden="true"
-            />
-            <div>
-              <h3>Graphic design</h3>
-              <p>
-                Flyers, packaging labels, print materials, and social graphics
-                for products, events, and campaigns.
-              </p>
-            </div>
-          </li>
-          <li className="service-card">
-            <span
-              className="service-icon"
-              data-icon="vector-bezier"
-              aria-hidden="true"
-            />
-            <div>
-              <h3>Brand identity</h3>
-              <p>
-                Logos, typography and visual systems designed to work
-                consistently across print and digital.
-              </p>
-            </div>
-          </li>
-          <li className="service-card">
-            <span
-              className="service-icon"
-              data-icon="movie"
-              aria-hidden="true"
-            />
-            <div>
-              <h3>Motion graphics</h3>
-              <p>
-                Animated graphics for social posts, announcements and digital
-                campaigns.
-              </p>
-            </div>
-          </li>
-        </ul>
-      </section>
-      <section className="inquiry">
+      <StudioServices services={services} />
+      <section className="inquiry studio-inquiry">
         <h2>Have a project in mind?</h2>
         <Link className="button" href="/contact/">
           Work with me <span className="arrow" aria-hidden="true" />

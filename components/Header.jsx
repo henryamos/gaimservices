@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Link from "next/link";
+import SocialLinks from "./SocialLinks";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
@@ -68,6 +69,7 @@ export default function Header() {
               {label}
             </Link>
           ))}
+          <SocialLinks label="Social profiles" />
         </nav>
       </div>
     </header>

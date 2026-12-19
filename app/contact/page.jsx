@@ -1,3 +1,4 @@
+import SocialLinks from "../../components/SocialLinks";
 export const metadata = {
   title: "Contact — Gaimservices",
   description:
@@ -15,18 +16,7 @@ export default function Page() {
             <span>together.</span>
           </h1>
           <p>Tell me what you’re working on and what you need designed.</p>
-          <div
-            className="social-links"
-            role="group"
-            aria-label="Connect with Gaimservices"
-          >
-            <a href="https://www.instagram.com/gaimservices/">
-              Instagram <span className="arrow" aria-hidden="true" />
-            </a>
-            <a href="https://www.behance.net/gaimboi">
-              Behance <span className="arrow" aria-hidden="true" />
-            </a>
-          </div>
+          <SocialLinks />
         </div>
         <form
           name="contact"
