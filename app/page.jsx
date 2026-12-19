@@ -11,10 +11,10 @@ export const metadata = {
 };
 
 const featuredOrder = [
+  "abotsi-brand-identity",
   "gobe-hemaa-brand-identity",
   "cupie-confectioneries-branding",
-  "thy-grace-merch",
-  "motion-graphics",
+  "youth-week-celebration-motion",
   "gta-sunday-service",
   "kekeli-booking",
 ];
@@ -22,9 +22,9 @@ const featured = featuredOrder.map((id) =>
   projects.find((project) => project.id === id),
 );
 const featuredCovers = {
+  "abotsi-brand-identity": "abotsi-brand-identity-12.webp",
   "gobe-hemaa-brand-identity": "gobe-hemaa-brand-identity-3.webp",
   "cupie-confectioneries-branding": "cupie-confectioneries-branding-10.webp",
-  "thy-grace-merch": "thy-grace-merch-3.webp",
 };
 const selectedCovers = Object.fromEntries(
   featured.filter((project) => featuredCovers[project.id]).map((project) => [
