@@ -61,13 +61,13 @@ export default function AboutPage() {
         >
           <img
             className="studio-art-main"
-            src="/assets/projects/gobe-hemaa-brand-identity-6.webp"
-            alt="Gobe Hemaa brand typography and color palette"
+            src="/assets/projects/abotsi-brand-identity-2.webp"
+            alt="Abotsi brand identity guidelines"
           />
           <img
             className="studio-art-detail"
-            src="/assets/projects/thy-grace-merch-3.webp"
-            alt="Thy-Grace Merch shopping-bag logo"
+            src="/assets/projects/cupie-confectioneries-branding-5.webp"
+            alt="Cupie Confectioneries packaging design"
           />
           <div className="studio-image-card">
             <img src="/assets/logo.webp" alt="" />

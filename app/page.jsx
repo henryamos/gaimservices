@@ -11,15 +11,26 @@ export const metadata = {
 };
 
 const featuredOrder = [
-  "abotsi-brand-identity",
+  "gobe-hemaa-brand-identity",
   "cupie-confectioneries-branding",
-  "gta-sunday-service",
+  "thy-grace-merch",
   "motion-graphics",
-  "women-and-ladies-empowerment-summit",
-  "juliet-celebration",
+  "gta-sunday-service",
+  "kekeli-booking",
 ];
 const featured = featuredOrder.map((id) =>
   projects.find((project) => project.id === id),
+);
+const featuredCovers = {
+  "gobe-hemaa-brand-identity": "gobe-hemaa-brand-identity-3.webp",
+  "cupie-confectioneries-branding": "cupie-confectioneries-branding-10.webp",
+  "thy-grace-merch": "thy-grace-merch-3.webp",
+};
+const selectedCovers = Object.fromEntries(
+  featured.filter((project) => featuredCovers[project.id]).map((project) => [
+    project.id,
+    project.additionalImages.find((image) => image.file === featuredCovers[project.id]),
+  ]),
 );
 
 export default function HomePage() {
@@ -53,7 +64,7 @@ export default function HomePage() {
             View all work <span className="arrow" aria-hidden="true" />
           </Link>
         </div>
-        <ProjectGrid projects={featured} editorial />
+        <ProjectGrid projects={featured} editorial covers={selectedCovers} />
       </section>
       <section className="inquiry">
         <h2>Have a project in mind?</h2>

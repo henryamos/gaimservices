@@ -145,6 +145,7 @@ export default function ProjectGrid({
   showFilters = false,
   rail = false,
   editorial = false,
+  covers = editorialCovers,
 }) {
   const [category, setCategory] = useState(null);
   const [selected, setSelected] = useState(null);
@@ -263,11 +264,11 @@ export default function ProjectGrid({
                 <img
                   src={
                     assetPath +
-                    ((editorial && editorialCovers[project.id]?.file) ||
+                    ((editorial && covers[project.id]?.file) ||
                       `${project.id}.webp`)
                   }
                   alt={
-                    (editorial && editorialCovers[project.id]?.alt) ||
+                    (editorial && covers[project.id]?.alt) ||
                     project.alt
                   }
                   width={496}
